@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint + format (Python 3.12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ruff
+        run: pip install "ruff>=0.6"
+      - name: Ruff lint
+        run: ruff check laser_dengue sensitivity
+      - name: Ruff format check
+        run: ruff format --check laser_dengue sensitivity
+
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install with test extras
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[test]"
+      - name: Byte-compile
+        run: python -m compileall -q laser_dengue sensitivity
+      - name: Import every submodule
+        run: |
+          python - <<'PY'
+          import importlib, pkgutil
+          pkg = importlib.import_module("laser_dengue")
+          for _f, name, _p in pkgutil.walk_packages(pkg.__path__, prefix="laser_dengue."):
+              importlib.import_module(name)
+              print(f"  ok: {name}")
+          PY
+      - name: Smoke run (2 sim years)
+        # Not a real regression test yet — just verifies the run_model
+        # entry point boots on both target Python versions.
+        run: |
+          python - <<'PY'
+          from laser_dengue import run_model, metrics
+          result = run_model({"YEARS": 2, "SEED": 42})
+          m = metrics(result)
+          assert m["N_final"] > 100_000, f"unexpected N_final: {m}"
+          print("smoke ok:", m)
+          PY

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "laser-dengue"
+version = "0.1.0"
+description = "Dengue 4-serotype ABM with ADE + serotype rotation, built on laser-generic."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Jonathan Bloedow" }]
+dependencies = [
+    "numpy>=1.23",
+    "matplotlib>=3.7",
+    "laser-core>=1.0",
+    "laser-generic>=1.0",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+geo  = ["geopandas>=1.0", "pyogrio>=0.7"]
+full = ["pytest>=7", "geopandas>=1.0", "pyogrio>=0.7"]
+
+[project.scripts]
+laser-dengue = "laser_dengue.model:_cli"
+
+[tool.setuptools.packages.find]
+include = ["laser_dengue*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"laser_dengue/components.py" = ["E741"]
+"laser_dengue/model.py" = ["E741"]
