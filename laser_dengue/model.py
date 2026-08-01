@@ -213,7 +213,12 @@ def metrics(result: dict) -> dict:
         which all four serotypes had non-zero incidence.
       * ``secondary_fraction_final_5y``: share of new infections that
         are secondary (heterotypic) in the last 5 years.
-      * ``endemic_prevalence_final``: I / N at the final tick.
+      * ``mean_prevalence_last_5y``: mean I / N averaged over the last
+        5 years of the run. Replaced the earlier instantaneous
+        `endemic_prevalence_final` metric, which at the ~30-agent
+        endemic level was dominated by whether the final tick fell
+        inside or between rotation waves rather than by any
+        parameter's effect.
       * ``final_superimmune_fraction``: fraction of the final-alive
         population that has been infected with all 4 serotypes
         (history bitmask = 0b1111).
@@ -257,7 +262,12 @@ def metrics(result: dict) -> dict:
     I_ = model.nodes.I.sum(axis=1)
     R = model.nodes.R.sum(axis=1)
     N = S + E + I_ + R
-    endemic_prevalence_final = float(I_[-1] / max(1, N[-1]))
+    # Mean over the last 5 years: smooths out where the final tick
+    # happens to fall in a rotation cycle (between waves I/N drops
+    # near zero, mid-wave it spikes; the instantaneous value at
+    # nticks-1 is dominated by that timing, not by parameter effects).
+    last = min(5 * 365, nticks)
+    mean_prevalence_last_5y = float((I_[-last:] / np.maximum(1, N[-last:])).mean())
 
     # Superimmune fraction — living hosts that have been exposed to all 4 serotypes.
     from laser.generic.shared import State  # noqa: PLC0415 — laser import chain
@@ -275,7 +285,7 @@ def metrics(result: dict) -> dict:
         "rotation_transitions": rotation_transitions,
         "coexistence_year_fraction": coexistence_year_fraction,
         "secondary_fraction_final_5y": secondary_fraction_final_5y,
-        "endemic_prevalence_final": endemic_prevalence_final,
+        "mean_prevalence_last_5y": mean_prevalence_last_5y,
         "final_superimmune_fraction": final_superimmune_fraction,
         "N_final": int(N[-1]),
     }

@@ -38,8 +38,8 @@ METRICS: dict[str, dict] = {
         "label": "Secondary-infection fraction in last 5 years",
         "unit": "",
     },
-    "endemic_prevalence_final": {
-        "label": "Endemic active-dengue prevalence at end of run",
+    "mean_prevalence_last_5y": {
+        "label": "Mean active-dengue prevalence (last 5 years)",
         "unit": "",
     },
     "final_superimmune_fraction": {

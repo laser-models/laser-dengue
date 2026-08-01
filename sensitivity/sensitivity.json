@@ -14,7 +14,7 @@
     -0.3,
     0.3
   ],
-  "wall_time_s": 1223.2724950313568,
+  "wall_time_s": 960.1794466972351,
   "results": [
     {
       "label": "baseline/seed0",
@@ -29,7 +29,7 @@
         "rotation_transitions": 13,
         "coexistence_year_fraction": 0.3,
         "secondary_fraction_final_5y": 0.7819611535942937,
-        "endemic_prevalence_final": 0.0,
+        "mean_prevalence_last_5y": 0.00043959937405904946,
         "final_superimmune_fraction": 0.38798469677647446,
         "N_final": 237597
       }
@@ -47,7 +47,7 @@
         "rotation_transitions": 15,
         "coexistence_year_fraction": 0.45,
         "secondary_fraction_final_5y": 0.7902195376931118,
-        "endemic_prevalence_final": 0.00014352713718239344,
+        "mean_prevalence_last_5y": 0.00037750139920248176,
         "final_superimmune_fraction": 0.38112787001507037,
         "N_final": 236889
       }
@@ -65,7 +65,7 @@
         "rotation_transitions": 13,
         "coexistence_year_fraction": 0.3,
         "secondary_fraction_final_5y": 0.7924588884132061,
-        "endemic_prevalence_final": 0.00028213020940798977,
+        "mean_prevalence_last_5y": 0.0003792564904226601,
         "final_superimmune_fraction": 0.35553880553648953,
         "N_final": 237479
       }
@@ -84,7 +84,7 @@
         "rotation_transitions": 11,
         "coexistence_year_fraction": 0.4,
         "secondary_fraction_final_5y": 0.8314361891219338,
-        "endemic_prevalence_final": 0.0,
+        "mean_prevalence_last_5y": 0.0006740285912080488,
         "final_superimmune_fraction": 0.24086529951703037,
         "N_final": 237282
       }
@@ -103,7 +103,7 @@
         "rotation_transitions": 16,
         "coexistence_year_fraction": 0.25,
         "secondary_fraction_final_5y": 0.7038787414314301,
-        "endemic_prevalence_final": 2.5265923848505522e-05,
+        "mean_prevalence_last_5y": 0.000393223985453586,
         "final_superimmune_fraction": 0.19716263675181284,
         "N_final": 237474
       }
@@ -122,7 +122,7 @@
         "rotation_transitions": 13,
         "coexistence_year_fraction": 0.3,
         "secondary_fraction_final_5y": 0.6541558115847822,
-        "endemic_prevalence_final": 0.0008968232247742152,
+        "mean_prevalence_last_5y": 0.0004651981211118442,
         "final_superimmune_fraction": 0.20853455716721753,
         "N_final": 237505
       }
@@ -141,7 +141,7 @@
         "rotation_transitions": 14,
         "coexistence_year_fraction": 0.3,
         "secondary_fraction_final_5y": 0.6822022602144306,
-        "endemic_prevalence_final": 0.00027012767753508495,
+        "mean_prevalence_last_5y": 0.0008188182871833923,
         "final_superimmune_fraction": 0.5137195314973093,
         "N_final": 236925
       }
@@ -160,7 +160,7 @@
         "rotation_transitions": 11,
         "coexistence_year_fraction": 0.25,
         "secondary_fraction_final_5y": 0.7589461252061444,
-        "endemic_prevalence_final": 0.0001982403009878272,
+        "mean_prevalence_last_5y": 0.0006653836316790259,
         "final_superimmune_fraction": 0.505829108424791,
         "N_final": 237086
       }
@@ -179,7 +179,7 @@
         "rotation_transitions": 16,
         "coexistence_year_fraction": 0.3,
         "secondary_fraction_final_5y": 0.7273848802180461,
-        "endemic_prevalence_final": 4.206081152129749e-06,
+        "mean_prevalence_last_5y": 0.0007469760052370489,
         "final_superimmune_fraction": 0.5181050763193426,
         "N_final": 237751
       }
@@ -198,7 +198,7 @@
         "rotation_transitions": 14,
         "coexistence_year_fraction": 0.35,
         "secondary_fraction_final_5y": 0.7076196544357408,
-        "endemic_prevalence_final": 0.00021921504152438767,
+        "mean_prevalence_last_5y": 0.0003146337443092043,
         "final_superimmune_fraction": 0.2856329834324017,
         "N_final": 237210
       }
@@ -217,7 +217,7 @@
         "rotation_transitions": 8,
         "coexistence_year_fraction": 0.3,
         "secondary_fraction_final_5y": 0.8086579345375682,
-        "endemic_prevalence_final": 0.0,
+        "mean_prevalence_last_5y": 0.00042384697222990706,
         "final_superimmune_fraction": 0.3180908144470249,
         "N_final": 237253
       }
@@ -236,7 +236,7 @@
         "rotation_transitions": 12,
         "coexistence_year_fraction": 0.2,
         "secondary_fraction_final_5y": 0.8487018284356324,
-        "endemic_prevalence_final": 1.2655878233576889e-05,
+        "mean_prevalence_last_5y": 0.0005430862391295944,
         "final_superimmune_fraction": 0.30036617674355814,
         "N_final": 237044
       }
@@ -255,7 +255,7 @@
         "rotation_transitions": 14,
         "coexistence_year_fraction": 0.3,
         "secondary_fraction_final_5y": 0.7859327092439168,
-        "endemic_prevalence_final": 0.0010499437230164464,
+        "mean_prevalence_last_5y": 0.0005810816066246738,
         "final_superimmune_fraction": 0.4852965881028777,
         "N_final": 238108
       }
@@ -274,7 +274,7 @@
         "rotation_transitions": 14,
         "coexistence_year_fraction": 0.45,
         "secondary_fraction_final_5y": 0.733291764593026,
-        "endemic_prevalence_final": 1.2643823492224048e-05,
+        "mean_prevalence_last_5y": 0.0005008313971737054,
         "final_superimmune_fraction": 0.44908332279681373,
         "N_final": 237270
       }
@@ -293,7 +293,7 @@
         "rotation_transitions": 12,
         "coexistence_year_fraction": 0.35,
         "secondary_fraction_final_5y": 0.8124654240005419,
-        "endemic_prevalence_final": 8.417154160178444e-06,
+        "mean_prevalence_last_5y": 0.0008529573260501643,
         "final_superimmune_fraction": 0.4853709860696099,
         "N_final": 237610
       }
@@ -312,7 +312,7 @@
         "rotation_transitions": 10,
         "coexistence_year_fraction": 0.2,
         "secondary_fraction_final_5y": 0.7994171105857313,
-        "endemic_prevalence_final": 0.0,
+        "mean_prevalence_last_5y": 0.00040027711876014824,
         "final_superimmune_fraction": 0.3960676522090517,
         "N_final": 237568
       }
@@ -331,7 +331,7 @@
         "rotation_transitions": 12,
         "coexistence_year_fraction": 0.3,
         "secondary_fraction_final_5y": 0.5755307451577434,
-        "endemic_prevalence_final": 0.00013516938413449353,
+        "mean_prevalence_last_5y": 0.0003899701450691562,
         "final_superimmune_fraction": 0.3060741741995438,
         "N_final": 236740
       }
@@ -350,7 +350,7 @@
         "rotation_transitions": 15,
         "coexistence_year_fraction": 0.2,
         "secondary_fraction_final_5y": 0.8065153350586421,
-        "endemic_prevalence_final": 2.5251781302739397e-05,
+        "mean_prevalence_last_5y": 0.0003459569757877114,
         "final_superimmune_fraction": 0.3797783735327663,
         "N_final": 237607
       }
@@ -369,7 +369,7 @@
         "rotation_transitions": 15,
         "coexistence_year_fraction": 0.4,
         "secondary_fraction_final_5y": 0.7425177314776386,
-        "endemic_prevalence_final": 0.0,
+        "mean_prevalence_last_5y": 0.0005158022776980472,
         "final_superimmune_fraction": 0.41733954864716044,
         "N_final": 237907
       }
@@ -388,7 +388,7 @@
         "rotation_transitions": 14,
         "coexistence_year_fraction": 0.45,
         "secondary_fraction_final_5y": 0.7049195011083992,
-        "endemic_prevalence_final": 8.40639895088141e-06,
+        "mean_prevalence_last_5y": 0.0004261464592310376,
         "final_superimmune_fraction": 0.3332212480139882,
         "N_final": 237914
       }
@@ -407,7 +407,7 @@
         "rotation_transitions": 14,
         "coexistence_year_fraction": 0.2,
         "secondary_fraction_final_5y": 0.8565527227301118,
-        "endemic_prevalence_final": 4.2169004937990476e-05,
+        "mean_prevalence_last_5y": 0.0003405738676003587,
         "final_superimmune_fraction": 0.4046917234894008,
         "N_final": 237141
       }
@@ -426,7 +426,7 @@
         "rotation_transitions": 13,
         "coexistence_year_fraction": 0.3,
         "secondary_fraction_final_5y": 0.763859960935692,
-        "endemic_prevalence_final": 1.2619198849129065e-05,
+        "mean_prevalence_last_5y": 0.0005169365555038988,
         "final_superimmune_fraction": 0.35055293122957265,
         "N_final": 237733
       }
@@ -445,7 +445,7 @@
         "rotation_transitions": 13,
         "coexistence_year_fraction": 0.3,
         "secondary_fraction_final_5y": 0.7213057846023452,
-        "endemic_prevalence_final": 8.421549059734047e-06,
+        "mean_prevalence_last_5y": 0.000527769589032628,
         "final_superimmune_fraction": 0.3529639641915734,
         "N_final": 237486
       }
@@ -464,7 +464,7 @@
         "rotation_transitions": 13,
         "coexistence_year_fraction": 0.3,
         "secondary_fraction_final_5y": 0.7789514131314536,
-        "endemic_prevalence_final": 0.00015209832311598764,
+        "mean_prevalence_last_5y": 0.0002925473861198749,
         "final_superimmune_fraction": 0.3888647127665418,
         "N_final": 236689
       }
@@ -483,7 +483,7 @@
         "rotation_transitions": 13,
         "coexistence_year_fraction": 0.3,
         "secondary_fraction_final_5y": 0.7878682928919293,
-        "endemic_prevalence_final": 0.00018122890053062137,
+        "mean_prevalence_last_5y": 0.0006771310294070992,
         "final_superimmune_fraction": 0.4243664364076217,
         "N_final": 237269
       }
@@ -502,7 +502,7 @@
         "rotation_transitions": 11,
         "coexistence_year_fraction": 0.3,
         "secondary_fraction_final_5y": 0.7163107225484081,
-        "endemic_prevalence_final": 8.414002583098794e-06,
+        "mean_prevalence_last_5y": 0.000725476604813404,
         "final_superimmune_fraction": 0.4371789532139386,
         "N_final": 237699
       }
@@ -521,7 +521,7 @@
         "rotation_transitions": 18,
         "coexistence_year_fraction": 0.4,
         "secondary_fraction_final_5y": 0.7107549229228032,
-        "endemic_prevalence_final": 0.00021905528197048652,
+        "mean_prevalence_last_5y": 0.0006360760468777063,
         "final_superimmune_fraction": 0.3801746544613557,
         "N_final": 237383
       }
@@ -540,7 +540,7 @@
         "rotation_transitions": 13,
         "coexistence_year_fraction": 0.3,
         "secondary_fraction_final_5y": 0.7795039654461665,
-        "endemic_prevalence_final": 1.6861344945179554e-05,
+        "mean_prevalence_last_5y": 0.0003884450843572635,
         "final_superimmune_fraction": 0.422279738143313,
         "N_final": 237229
       }
@@ -559,7 +559,7 @@
         "rotation_transitions": 12,
         "coexistence_year_fraction": 0.15,
         "secondary_fraction_final_5y": 0.719059382056082,
-        "endemic_prevalence_final": 0.0,
+        "mean_prevalence_last_5y": 0.0005000322281385012,
         "final_superimmune_fraction": 0.4066250478840511,
         "N_final": 237553
       }
@@ -578,7 +578,7 @@
         "rotation_transitions": 17,
         "coexistence_year_fraction": 0.45,
         "secondary_fraction_final_5y": 0.8291636068553188,
-        "endemic_prevalence_final": 0.00010540073358910578,
+        "mean_prevalence_last_5y": 0.0007148904184831294,
         "final_superimmune_fraction": 0.4496732577258738,
         "N_final": 237190
       }
@@ -597,7 +597,7 @@
         "rotation_transitions": 17,
         "coexistence_year_fraction": 0.1,
         "secondary_fraction_final_5y": 0.7052567948775355,
-        "endemic_prevalence_final": 7.164591744704524e-05,
+        "mean_prevalence_last_5y": 0.0005383383192691369,
         "final_superimmune_fraction": 0.34553983091563484,
         "N_final": 237278
       }
@@ -616,7 +616,7 @@
         "rotation_transitions": 14,
         "coexistence_year_fraction": 0.15,
         "secondary_fraction_final_5y": 0.7704360232236221,
-        "endemic_prevalence_final": 0.0,
+        "mean_prevalence_last_5y": 0.0008431401585754129,
         "final_superimmune_fraction": 0.3718282970152141,
         "N_final": 237806
       }
@@ -635,7 +635,7 @@
         "rotation_transitions": 9,
         "coexistence_year_fraction": 0.3,
         "secondary_fraction_final_5y": 0.7557831728234807,
-        "endemic_prevalence_final": 0.0002527795214883658,
+        "mean_prevalence_last_5y": 0.00042400488396724355,
         "final_superimmune_fraction": 0.32894620430483523,
         "N_final": 237361
       }
@@ -654,7 +654,7 @@
         "rotation_transitions": 17,
         "coexistence_year_fraction": 0.3,
         "secondary_fraction_final_5y": 0.7640709240305608,
-        "endemic_prevalence_final": 0.00010103518971461768,
+        "mean_prevalence_last_5y": 0.00041378221179574323,
         "final_superimmune_fraction": 0.34976698759372066,
         "N_final": 237541
       }
@@ -673,7 +673,7 @@
         "rotation_transitions": 13,
         "coexistence_year_fraction": 0.15,
         "secondary_fraction_final_5y": 0.6953226400108483,
-        "endemic_prevalence_final": 8.445910279095105e-06,
+        "mean_prevalence_last_5y": 0.0004928846901548167,
         "final_superimmune_fraction": 0.3327012977141144,
         "N_final": 236801
       }
@@ -692,7 +692,7 @@
         "rotation_transitions": 17,
         "coexistence_year_fraction": 0.2,
         "secondary_fraction_final_5y": 0.7284622586052992,
-        "endemic_prevalence_final": 0.0002358828336267828,
+        "mean_prevalence_last_5y": 0.0009876139051466744,
         "final_superimmune_fraction": 0.33516002122945504,
         "N_final": 237406
       }
@@ -711,7 +711,7 @@
         "rotation_transitions": 15,
         "coexistence_year_fraction": 0.45,
         "secondary_fraction_final_5y": 0.7650909206174783,
-        "endemic_prevalence_final": 7.164470967035005e-05,
+        "mean_prevalence_last_5y": 0.000453062894373687,
         "final_superimmune_fraction": 0.40533205215734863,
         "N_final": 237282
       }
@@ -730,7 +730,7 @@
         "rotation_transitions": 12,
         "coexistence_year_fraction": 0.25,
         "secondary_fraction_final_5y": 0.8169844517368122,
-        "endemic_prevalence_final": 4.2000042000042e-06,
+        "mean_prevalence_last_5y": 0.0005364990779807229,
         "final_superimmune_fraction": 0.42673722673722675,
         "N_final": 238095
       }
@@ -749,7 +749,7 @@
         "rotation_transitions": 14,
         "coexistence_year_fraction": 0.2,
         "secondary_fraction_final_5y": 0.7306657425904032,
-        "endemic_prevalence_final": 0.00021820409636228593,
+        "mean_prevalence_last_5y": 0.0007042519028183909,
         "final_superimmune_fraction": 0.34661301083886886,
         "N_final": 238309
       }

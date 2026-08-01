@@ -50,7 +50,7 @@ longer bars are more load-bearing. Baseline marked in crimson.
 
 ![secondary fraction — tornado](figures/tornado_secondary_fraction_final_5y.png)
 
-![endemic prevalence — tornado](figures/tornado_endemic_prevalence_final.png)
+![mean prevalence (last 5y) — tornado](figures/tornado_mean_prevalence_last_5y.png)
 
 ![superimmune fraction — tornado](figures/tornado_final_superimmune_fraction.png)
 
@@ -67,7 +67,7 @@ Per-cell means over seeds. Baseline in bold. See `figures/summary.csv` for the r
 | rotation transitions (over 20 yr)     | **13.7** | 13.3 → 13.7 | 11.3 → 13.3 | 12.3 → 14.3 | 13.0 → 14.0 | 14.0 → 13.3 | 15.7 → 13.7 |
 | coexistence fraction (all 4 serotypes) | **0.35** | 0.32 → 0.28 | 0.28 → 0.37 | 0.23 → 0.35 | 0.30 → 0.33 | 0.30 → 0.18 | 0.22 → 0.30 |
 | secondary fraction (last 5 yr)        | **0.79** | 0.73 → 0.72 | 0.79 → 0.78 | 0.73 → 0.77 | 0.75 → 0.74 | 0.78 → 0.74 | 0.73 → 0.77 |
-| endemic prevalence (I/N)              | **0.014 %** | 0.031 → 0.016 % | 0.008 → 0.036 % | 0.005 → 0.002 % | 0.006 → 0.014 % | 0.004 → 0.011 % | 0.012 → 0.010 % |
+| mean prevalence (last 5 yr, I/N)      | **0.040 %** | 0.051 → 0.074 % | 0.043 → 0.064 % | 0.038 → 0.043 % | 0.045 → 0.068 % | 0.053 → 0.060 % | 0.063 → 0.056 % |
 | superimmune fraction (4/4 history)    | **0.37** | 0.22 → 0.51 | 0.30 → 0.47 | 0.36 → 0.39 | 0.36 → 0.41 | 0.43 → 0.35 | 0.34 → 0.39 |
 | final population                      | **237 322** | inert       | inert       | inert       | inert       | inert       | inert       |
 
@@ -83,19 +83,19 @@ Where the parameters *do* separate is in **who ends up immune** and **how much c
 
 **Load-bearing parameters:**
 
-- **`R0_PRIMARY`** — moves the superimmune fraction the most (0.22 → 0.51). Higher primary R0 means more people ever exposed to each serotype, so more people saturate their history bitmask to `0b1111`. Interestingly, **higher `R0_PRIMARY` gives lower endemic prevalence** at the final tick (0.031% at −30% → 0.016% at +30%): the model burns through its susceptible pool faster and reaches a lower steady state, since a larger share of the population is already superimmune and can't be reinfected.
+- **`R0_PRIMARY`** — the largest overall lever. Moves the superimmune fraction the most (0.22 → 0.51): higher primary R0 means more people ever exposed to each serotype, so more saturate their history bitmask to `0b1111`. Mean prevalence rises (0.051 → 0.074 %) as expected — more transmission means more people are actively infectious in the endemic phase.
 
-- **`PHI_ADE`** — the ADE transmission multiplier. Moves endemic prevalence by ~5× (0.008% → 0.036%) and the superimmune fraction (0.30 → 0.47). This is the master knob for the *secondary-wave amplitude* — bigger φ means each later wave (dominated by secondary infections) infects more people, so more end up superimmune faster.
+- **`PHI_ADE`** — the ADE transmission multiplier. Moves the superimmune fraction (0.30 → 0.47) and mean prevalence (0.043 → 0.064 %). This is the master knob for the *secondary-wave amplitude* — bigger φ means each later wave (dominated by secondary infections) infects more people, so more end up superimmune faster.
 
 - **`CROSS_IMMUNITY_DAYS`** — the coexistence knob. Longer cross-protection (→ 260 days) drops the all-4-serotype coexistence fraction from 0.30 to 0.18: one serotype's wave suppresses the others for longer, letting it dominate solo. Shorter cross-protection is the opposite. This is the parameter that shapes *how rotation feels* — bursty vs blended.
 
 **Moderate influence:**
 
-- **`EXP_SCALE_DAYS`** — moves the coexistence fraction (0.23 → 0.35) and endemic prevalence in a peculiar way (higher E period → lower prevalence, because slow-progressing agents accumulate in E and shrink the effective infectious pool). Otherwise near-inert.
+- **`INF_SCALE_DAYS`** — moves mean prevalence 0.045 → 0.068 %. The infectious period is already short (5 days) and rotation dynamics operate on year-scale cycles, but longer viremia does mean more agents infectious at any given time.
 
 - **`SEASONALITY_AMP`** — small effects on coexistence and secondary fraction. Amplitude of the annual sine doesn't much change *whether* rotation happens; it changes the amplitude of each individual wave.
 
-- **`INF_SCALE_DAYS`** — small everywhere. The infectious period is already short (5 days) and rotation dynamics operate on year-scale cycles, so ±1.5 days doesn't materially move things.
+- **`EXP_SCALE_DAYS`** — moves the coexistence fraction (0.23 → 0.35) but is otherwise near-inert; a timing delay rather than a rate parameter.
 
 **Take-away.** The rotation dynamic is not fragile — it emerges from the *structure* of the model (per-agent history × ADE × cross-immunity × waning), not from a lucky choice of numbers. Where a modeler using this framework should be careful is in claiming things about specific *rates* of rotation, or the balance between endemic and epidemic circulation: those depend strongly on `PHI_ADE`, `R0_PRIMARY`, and `CROSS_IMMUNITY_DAYS`, none of which are calibrated here.
 
