@@ -27,13 +27,13 @@ Once infected with DENV-k, an agent goes E → I → R. In R, cross-protection a
 
 ## Gallery
 
-### Laos (admin-1, 18 provinces, ~7.27M population, 20-year run)
+### Laos (admin-1, 17 provinces + Vientiane Prefecture, ~7.27M population, 20-year run)
 
-Real-geography demonstration on Laos' 18 admin-1 provinces. Boundaries come from GADM and populations from WorldPop 2020 via the [laser-init](https://github.com/laser-base/laser-init) microservices; the cached responses ship under `laser_dengue/data/laos/` so the runner works fully offline.
+Real-geography demonstration on Laos' 18 admin-1 units (17 provinces plus the Vientiane Prefecture). Boundaries come from GADM and populations from WorldPop 2020 via the [laser-init](https://github.com/laser-base/laser-init) microservices; the cached responses ship under `laser_dengue/data/laos/` so the runner works fully offline.
 
 All 4 DENV serotypes cocirculate in the Greater Mekong Subregion (Wangdi et al 2019). The central-south Mekong corridor (Vientiane → Savannakhét → Champasak) is the highest-burden zone; northern mountainous provinces are lower burden but not free of transmission. Serotypes are staggered across four corridor provinces in year 1, matching the historical pattern in which each serotype tends to enter via a different border crossing / trade route. **Not calibrated to Laos-specific case data.**
 
-![dengue on Laos — 20y run, 18 provinces, staggered DENV1-4 introductions](docs/figures/out_dengue_laos.png)
+![dengue on Laos — 20y run, 18 admin-1 units, staggered DENV1-4 introductions](docs/figures/out_dengue_laos.png)
 
 Six panels: per-serotype aggregate active-I over time; total-N growth; per-serotype daily incidence (90-day smoothed, log-y); cumulative-infections-per-capita choropleth at end; dominant-serotype-per-province choropleth at end; host-exposure histogram (fraction of living hosts with 0/1/2/3/4 distinct serotypes in history).
 

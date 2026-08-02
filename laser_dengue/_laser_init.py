@@ -89,14 +89,14 @@ def load_real_scenario(
             pop_map = {int(k): float(v) for k, v in json.loads(p_path.read_text()).items()}
 
     if fc is None:
-        print(f"[laser_init_helper] fetching boundaries from AKS {source}-service: {iso} L{level}")
+        print(f"[_laser_init] fetching boundaries from AKS {source}-service: {iso} L{level}")
         fc = _fetch_boundaries(iso, level, source=source)
         if cache_dir is not None:
             b_path.write_text(json.dumps(fc))
 
     if pop_map is None:
         print(
-            f"[laser_init_helper] aggregating WorldPop {year} from AKS worldpop-service ({len(fc['features'])} features)"
+            f"[_laser_init] aggregating WorldPop {year} from AKS worldpop-service ({len(fc['features'])} features)"
         )
         pop_map = _aggregate_population(iso, fc, year=year)
         if cache_dir is not None:

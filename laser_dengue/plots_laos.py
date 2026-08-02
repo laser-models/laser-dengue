@@ -73,17 +73,17 @@ def save_summary_figure(result: dict, out_path: Path) -> None:
     # Sample j corresponds to the window covering input[j : j + window]; plot
     # each smoothed value at the *centre* of its window (offset = (w - 1) // 2)
     # so the series doesn't visually lead the raw incidence by ~window/2 days.
+    # We mask any windows that sum to zero — serotypes introduced after the
+    # first window is complete otherwise produce log(0) at the head of the
+    # trace, which matplotlib silently drops but which leaves a misleading
+    # gap. Masking makes the introduction point visually explicit instead.
     offset = (window - 1) // 2
     for k in range(NUM_SEROTYPES):
         ni = per_st_newI[k].sum(axis=1)
         ni_avg = np.convolve(ni, np.ones(window) / window, mode="valid")
-        ax.plot(
-            x_years[offset : offset + len(ni_avg)],
-            ni_avg,
-            color=_COLORS[k],
-            label=f"DENV{k + 1}",
-            lw=1.2,
-        )
+        xs = x_years[offset : offset + len(ni_avg)]
+        ys = np.where(ni_avg > 0, ni_avg, np.nan)
+        ax.plot(xs, ys, color=_COLORS[k], label=f"DENV{k + 1}", lw=1.2)
     ax.set_yscale("log")
     ax.set_ylim(bottom=0.5)
     ax.set_xlabel("years")

@@ -91,16 +91,28 @@ def _build_scenario(schedule_spec, seeds_per_intro: int):
         raise ValueError(f"SEEDS_PER_INTRODUCTION must be non-negative, got {seeds_per_intro}")
     import_schedule: dict[int, tuple[int, int]] = {}
     unknown: list[str] = []
+    duplicate_ticks: list[int] = []
     for pname, k, tick in schedule_spec:
         matches = gdf.loc[gdf.name == pname]
         if len(matches) == 0:
             unknown.append(pname)
             continue
-        import_schedule[int(tick)] = (int(k), int(seeds_per_intro))
+        tick_i = int(tick)
+        if tick_i in import_schedule:
+            duplicate_ticks.append(tick_i)
+        import_schedule[tick_i] = (int(k), int(seeds_per_intro))
     if unknown:
         raise ValueError(
             f"SEED_SCHEDULE references province(s) not in Laos admin-1: {unknown}. "
             f"Available: {sorted(gdf.name.tolist())}"
+        )
+    if duplicate_ticks:
+        # `SerotypeImportation` reads a dict keyed by tick, so two entries on
+        # the same day would silently overwrite one another and drop an
+        # intended introduction. Fail loudly instead.
+        raise ValueError(
+            f"SEED_SCHEDULE has duplicate tick(s) {sorted(set(duplicate_ticks))}; "
+            f"each tick may appear at most once."
         )
     return gdf, import_schedule
 
