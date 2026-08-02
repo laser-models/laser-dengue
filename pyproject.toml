@@ -37,8 +37,10 @@ include = ["laser_dengue*"]
 [tool.setuptools.package-data]
 # Ship the cached Laos boundaries + population so the country runner works
 # offline. `_laser_init.load_real_scenario` reads these on cache-hit and only
-# calls the AKS microservices to refresh them.
-"laser_dengue.data" = ["*/**/*.geojson", "*/**/*.json"]
+# calls the AKS microservices to refresh them. Keyed on the parent package
+# (`laser_dengue`) with `data/**/*` globs so `data/` doesn't have to be a
+# Python package with an `__init__.py`.
+"laser_dengue" = ["data/**/*.geojson", "data/**/*.json"]
 
 [tool.ruff]
 line-length = 100

@@ -1,5 +1,8 @@
-"""Plotting utilities for the Laos runner (kept separate so the model
-can be run without matplotlib installed via the ``plot`` extra).
+"""Plotting utilities for the Laos runner.
+
+Kept separate from ``run_laos`` so importing / running the model
+doesn't force matplotlib to be initialised until the caller asks
+for a figure.
 """
 
 from __future__ import annotations
@@ -66,11 +69,16 @@ def save_summary_figure(result: dict, out_path: Path) -> None:
 
     ax = fig.add_subplot(2, 3, 3)
     window = 90
+    # `mode="valid"` returns len(x) - window + 1 values, one per full window.
+    # Sample j corresponds to the window covering input[j : j + window]; plot
+    # each smoothed value at the *centre* of its window (offset = (w - 1) // 2)
+    # so the series doesn't visually lead the raw incidence by ~window/2 days.
+    offset = (window - 1) // 2
     for k in range(NUM_SEROTYPES):
         ni = per_st_newI[k].sum(axis=1)
         ni_avg = np.convolve(ni, np.ones(window) / window, mode="valid")
         ax.plot(
-            x_years[: len(ni_avg)],
+            x_years[offset : offset + len(ni_avg)],
             ni_avg,
             color=_COLORS[k],
             label=f"DENV{k + 1}",

@@ -2,26 +2,34 @@
 microservices and return a GeoDataFrame ready to feed to laser-generic's Model.
 
 Usage:
-    from laser_init_helper import load_real_scenario
-    gdf = load_real_scenario("FJI", level=1, year=2020)
+    from laser_dengue._laser_init import load_real_scenario
+    gdf = load_real_scenario("LAO", level=1, year=2020)
     # gdf has columns: nodeid, name, gid, population, geometry
+
+The service URLs default to the AKS-deployed endpoints listed below but
+can be overridden via environment variables (``LASER_INIT_GADM_URL`` and
+friends). The bundled cache under ``laser_dengue/data/<country>/`` means
+users normally never call the services at all — the URLs only matter
+when the cache is missing or needs refreshing.
 """
 
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import geopandas as gpd
 import requests
 from shapely.geometry import shape
 
-# AKS-deployed laser-init microservices (2026-07-14).
-# Source: services/worldpop/client.html data-url attributes.
-GADM_URL = "http://48.200.52.126"
-GEOBOUNDARIES_URL = "http://4.149.210.205"
-UNOCHA_URL = "http://40.91.121.206"
-WORLDPOP_URL = "http://4.155.140.158"
+# AKS-deployed laser-init microservices (2026-07-14). Overridable via
+# `LASER_INIT_<NAME>_URL` env vars so deployments can point at internal
+# DNS names / HTTPS endpoints.
+GADM_URL = os.environ.get("LASER_INIT_GADM_URL", "http://48.200.52.126")
+GEOBOUNDARIES_URL = os.environ.get("LASER_INIT_GEOBOUNDARIES_URL", "http://4.149.210.205")
+UNOCHA_URL = os.environ.get("LASER_INIT_UNOCHA_URL", "http://40.91.121.206")
+WORLDPOP_URL = os.environ.get("LASER_INIT_WORLDPOP_URL", "http://4.155.140.158")
 
 
 def _fetch_boundaries(iso: str, level: int, source: str = "gadm", timeout: int = 60) -> dict:

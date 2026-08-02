@@ -87,14 +87,21 @@ def _seasonality(nticks: int, amp: float) -> np.ndarray:
 
 def _build_scenario(schedule_spec, seeds_per_intro: int):
     gdf = load_real_scenario("LAO", level=1, year=2020, cache_dir=_DATA_DIR)
+    if seeds_per_intro < 0:
+        raise ValueError(f"SEEDS_PER_INTRODUCTION must be non-negative, got {seeds_per_intro}")
     import_schedule: dict[int, tuple[int, int]] = {}
+    unknown: list[str] = []
     for pname, k, tick in schedule_spec:
-        # Match on province name; if a seed province isn't in this admin-1
-        # (e.g. renamed), the introduction is skipped.
         matches = gdf.loc[gdf.name == pname]
         if len(matches) == 0:
+            unknown.append(pname)
             continue
         import_schedule[int(tick)] = (int(k), int(seeds_per_intro))
+    if unknown:
+        raise ValueError(
+            f"SEED_SCHEDULE references province(s) not in Laos admin-1: {unknown}. "
+            f"Available: {sorted(gdf.name.tolist())}"
+        )
     return gdf, import_schedule
 
 
