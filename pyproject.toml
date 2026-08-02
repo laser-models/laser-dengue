@@ -20,14 +20,27 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
-geo  = ["geopandas>=1.0", "pyogrio>=0.7"]
-full = ["pytest>=7", "geopandas>=1.0", "pyogrio>=0.7"]
+# `geo` is needed by the country runners (real-geography loaders + choropleth
+# maps). `requests` is only used by `_laser_init` to refresh the cached GADM
+# and WorldPop responses; the cache lives under `laser_dengue/data/` so the
+# runners work fully offline once installed.
+geo  = ["geopandas>=1.0", "pyogrio>=0.7", "shapely>=2.0", "requests>=2.28"]
+full = ["pytest>=7", "geopandas>=1.0", "pyogrio>=0.7", "shapely>=2.0", "requests>=2.28"]
 
 [project.scripts]
-laser-dengue = "laser_dengue.model:_cli"
+laser-dengue      = "laser_dengue.model:_cli"
+laser-dengue-laos = "laser_dengue.run_laos:_cli"
 
 [tool.setuptools.packages.find]
 include = ["laser_dengue*"]
+
+[tool.setuptools.package-data]
+# Ship the cached Laos boundaries + population so the country runner works
+# offline. `_laser_init.load_real_scenario` reads these on cache-hit and only
+# calls the AKS microservices to refresh them. Keyed on the parent package
+# (`laser_dengue`) with `data/**/*` globs so `data/` doesn't have to be a
+# Python package with an `__init__.py`.
+"laser_dengue" = ["data/**/*.geojson", "data/**/*.json"]
 
 [tool.ruff]
 line-length = 100

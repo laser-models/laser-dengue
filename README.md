@@ -25,7 +25,28 @@ Secondary infections are φ=2× more infectious (ADE).
 
 Once infected with DENV-k, an agent goes E → I → R. In R, cross-protection against all four serotypes decays over ~`CROSS_IMMUNITY_DAYS`. On waning, the agent returns to S — but their history mask permanently excludes DENV-k. Four exposures → superimmune.
 
-## Result at baseline
+## Gallery
+
+### Laos (admin-1, 17 provinces + Vientiane Prefecture, ~7.27M population, 20-year run)
+
+Real-geography demonstration on Laos' 18 admin-1 units (17 provinces plus the Vientiane Prefecture). Boundaries come from GADM and populations from WorldPop 2020 via the [laser-init](https://github.com/laser-base/laser-init) microservices; the cached responses ship under `laser_dengue/data/laos/` so the runner works fully offline.
+
+All 4 DENV serotypes cocirculate in the Greater Mekong Subregion (Wangdi et al 2019). The central-south Mekong corridor (Vientiane → Savannakhét → Champasak) is the highest-burden zone; northern mountainous provinces are lower burden but not free of transmission. Serotypes are staggered across four corridor provinces in year 1, matching the historical pattern in which each serotype tends to enter via a different border crossing / trade route. **Not calibrated to Laos-specific case data.**
+
+![dengue on Laos — 20y run, 18 admin-1 units, staggered DENV1-4 introductions](docs/figures/out_dengue_laos.png)
+
+Six panels: per-serotype aggregate active-I over time; total-N growth; per-serotype daily incidence (90-day smoothed, log-y); cumulative-infections-per-capita choropleth at end; dominant-serotype-per-province choropleth at end; host-exposure histogram (fraction of living hosts with 0/1/2/3/4 distinct serotypes in history).
+
+Animations:
+
+- [Active infections over time (GIF)](docs/figures/out_dengue_laos.gif)
+- [Dominant serotype per province over time (GIF)](docs/figures/out_dengue_laos_dominant.gif)
+
+Runtime is heavier than the synthetic grid — ~15-20 min for a full 20-year Laos run at 7.27M agents.
+
+### Synthetic 5×5 grid (25-patch, ~210k population, 40-year run)
+
+Same model on a synthetic 5×5 grid. Useful for isolating rotation dynamics without the confound of real-geography population imbalances.
 
 ![dengue rotation — 40y run over a 5×5 grid with vital dynamics](docs/figures/out_dengue_spatial.png)
 
@@ -34,14 +55,15 @@ Cummings et al 2009 documented multi-year serotype rotation in Thailand from 198
 ## Install + run
 
 ```bash
-pip install .
-python -c "from laser_dengue import run_model, metrics; r = run_model({'YEARS': 20}); print(metrics(r))"
+pip install .[geo]      # Laos runner needs geopandas + shapely + requests
+python -c "from laser_dengue.run_laos import run_laos; r = run_laos({'YEARS': 3}, verbose=True); print(len(r['scenario']))"
 ```
 
-Or as a script:
+Or as scripts:
 
 ```bash
-laser-dengue --years 20 --seed 42
+laser-dengue-laos --years 20 --out out_laos.png    # real Laos geography (~15-20 min)
+laser-dengue      --years 20 --seed 42               # synthetic 5×5 grid
 ```
 
 ## Public API
@@ -97,7 +119,7 @@ python -m sensitivity.make_tornado
 - **DHF risk tracking** — every secondary infection has ~3-5× higher risk of Dengue Hemorrhagic Fever; track a hospitalization/mortality counter over `is_secondary==1` transitions.
 - **Vector compartment (mosquitoes)** — replace β with a two-population coupling; humans⇔mosquitoes, mosquito EIP ~10 days, lifespan ~14 days. See Ferguson 1999 for the full Ross-Macdonald form.
 - **Vaccination (Dengvaxia-style)** — asymmetric efficacy: high in seropositives, low or negative in seronegatives. Requires per-agent vaccine-status × history-bitmask interaction.
-- **Country-specific runner** — the fork this was extracted from had a Laos runner driving real geography via a `laser-init` helper; deferred to a follow-up PR.
+- **More country runners** — the Laos runner is a template. Adding e.g. Thailand (THA), Vietnam (VNM), or Cambodia (KHM) at admin-1 is a `_laser_init.load_real_scenario("<ISO>", level=1, year=2020)` call plus setting `SEED_SCHEDULE` to the country's likely-introduction corridor.
 
 ## References
 
