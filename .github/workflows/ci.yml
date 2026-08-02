@@ -45,10 +45,10 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-      - name: Install with test extras
+      - name: Install with test + geo extras
         run: |
           python -m pip install --upgrade pip
-          python -m pip install ".[test]"
+          python -m pip install ".[test,geo]"
       - name: Byte-compile
         run: python -m compileall -q laser_dengue sensitivity
       - name: Import every submodule
